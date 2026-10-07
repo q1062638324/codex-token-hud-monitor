@@ -110,7 +110,9 @@ h1 { margin: 1px 0 0; font-size: 17px; letter-spacing: 0.02em; }
 .resize-handle { position: absolute; right: 0; bottom: 0; z-index: 5; width: 24px; height: 24px; cursor: nwse-resize; pointer-events: auto; opacity: 0.82; background: linear-gradient(135deg, transparent 48%, rgba(255, 68, 158, 0.82) 49%, rgba(255, 68, 158, 0.82) 56%, transparent 57%), linear-gradient(135deg, transparent 63%, rgba(172, 254, 108, 0.78) 64%, rgba(172, 254, 108, 0.78) 71%, transparent 72%); }
 .resize-handle:hover { opacity: 1; }
 
-.icon-face { display: none; width: 100%; height: 100%; place-items: center; border: 0; border-radius: 14px; color: var(--signal-lime); background: radial-gradient(circle at 50% 35%, rgba(172, 254, 108, 0.25), transparent 58%), linear-gradient(145deg, rgba(255, 68, 158, 0.98), rgba(42, 8, 31, 0.98)); box-shadow: 0 8px 22px rgba(72, 0, 46, 0.72); cursor: grab; font-size: 22px; text-shadow: 0 0 14px rgba(172, 254, 108, 0.78); }
+.icon-face { display: none; width: 100%; height: 100%; place-items: center; padding: 0; border: 0; border-radius: 14px; color: var(--signal-lime); background: radial-gradient(circle at 50% 35%, rgba(172, 254, 108, 0.25), transparent 58%), linear-gradient(145deg, rgba(255, 68, 158, 0.98), rgba(42, 8, 31, 0.98)); box-shadow: 0 8px 22px rgba(72, 0, 46, 0.72); cursor: grab; }
+/* SVG 的对称图形直接居中，避免字体基线让缩小图标的四芒星偏下。 */
+.icon-symbol { display: block; width: 22px; height: 22px; fill: currentColor; filter: drop-shadow(0 0 7px rgba(172, 254, 108, 0.78)); pointer-events: none; }
 .icon-face:active { cursor: grabbing; }
 .icon-face:hover { color: var(--ink); }
 .hud.icon-mode { width: 100%; height: 100%; margin: 0; padding: 0; border-radius: 18px; clip-path: inset(0 round 18px); }

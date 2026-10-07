@@ -30,6 +30,29 @@
       check(element.scrollWidth <= element.clientWidth + 1, `${label}: ${selector}`);
     }
   }
+  function centeredIcon(frame, label) {
+    const doc = frame.contentDocument;
+    const win = frame.contentWindow;
+    const root = doc.querySelector('.hud');
+    const button = doc.querySelector('#icon-face');
+    const svg = button.querySelector('svg.icon-symbol');
+    const path = svg.querySelector('path');
+    const center = rect => ({x: rect.left + rect.width / 2, y: rect.top + rect.height / 2});
+    const rootCenter = center(root.getBoundingClientRect());
+    const buttonCenter = center(button.getBoundingClientRect());
+    const svgCenter = center(svg.getBoundingClientRect());
+    const box = path.getBBox();
+    const pathCenter = new win.DOMPoint(box.x + box.width / 2, box.y + box.height / 2)
+      .matrixTransform(svg.getScreenCTM());
+    const aligned = point => Math.abs(point.x - rootCenter.x) <= 1 && Math.abs(point.y - rootCenter.y) <= 1;
+    check(root.getBoundingClientRect().width === 48 && root.getBoundingClientRect().height === 48, `${label}: root 48×48`);
+    check(button.getBoundingClientRect().width === 48 && button.getBoundingClientRect().height === 48, `${label}: button 48×48`);
+    check(aligned(buttonCenter), `${label}: button 与 root 中心一致`);
+    check(aligned(svgCenter), `${label}: svg 与 root 中心一致`);
+    check(aligned(pathCenter), `${label}: path 图形与 root 中心一致`);
+    check(win.getComputedStyle(doc.querySelector('.hud-body')).display === 'none', `${label}: hud-body 隐藏`);
+    check(win.getComputedStyle(doc.querySelector('#resize-handle')).display === 'none', `${label}: resize-handle 隐藏`);
+  }
   async function run() {
     const html = await (await fetch('../app/dist/index.html')).text();
     const mock = `
@@ -61,6 +84,7 @@
       doc.querySelector('#minimize').click();
       await settle();
       check(doc.querySelector('.hud').classList.contains('icon-mode') && win.innerWidth === 48, '缩小到图标');
+      centeredIcon(frame, `${width}×${height} 缩小图标`);
       await win.restoreFromIcon({stopPropagation() {}});
       await settle();
       check(win.innerWidth === width && win.innerHeight === height, '恢复原窗口尺寸');
