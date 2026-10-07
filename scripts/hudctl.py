@@ -35,6 +35,10 @@ PLAN_USAGE_TIMEOUT_SECONDS = 8
 _PRICING_CACHE: dict[str, dict[str, float]] | None = None
 _PRICING_CACHE_MTIME: int | None = None
 DEFAULT_PRICING_TABLE: dict[str, dict[str, float]] = {
+    "gpt-6.1-sol": {"input": 2.0, "cached_input": 0.1, "output": 10.0},
+    "gpt-6-astra": {"input": 10.0, "cached_input": 1.0, "output": 50.0},
+    "gpt-6-sol": {"input": 2.0, "cached_input": 0.2, "output": 10.0},
+    "gpt-6-luna": {"input": 0.1, "cached_input": 0.01, "output": 0.5},
     "gpt-5.6-sol": {"input": 5.0, "cached_input": 0.5, "output": 30.0},
     "gpt-5.6-terra": {"input": 2.5, "cached_input": 0.25, "output": 15.0},
     "gpt-5.6-luna": {"input": 1.0, "cached_input": 0.1, "output": 6.0},

@@ -2,8 +2,29 @@
   "currency": "USD",
   "unit": "per_1m_tokens",
   "source": "https://developers.openai.com/api/docs/models/compare",
-  "updated": "2026-07-20",
+  "updated": "2026-10-08",
+  "basis": "Standard short-context text token rates; excludes cache writes, long-context and processing-tier premiums",
   "models": {
+    "gpt-6.1-sol": {
+      "input": 2.0,
+      "cached_input": 0.1,
+      "output": 10.0
+    },
+    "gpt-6-astra": {
+      "input": 10.0,
+      "cached_input": 1.0,
+      "output": 50.0
+    },
+    "gpt-6-sol": {
+      "input": 2.0,
+      "cached_input": 0.2,
+      "output": 10.0
+    },
+    "gpt-6-luna": {
+      "input": 0.1,
+      "cached_input": 0.01,
+      "output": 0.5
+    },
     "gpt-5.6-sol": {
       "input": 5.0,
       "cached_input": 0.5,

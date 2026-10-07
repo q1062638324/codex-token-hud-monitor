@@ -105,4 +105,6 @@ http://127.0.0.1:38427/v1/ingest
 
 ## 说明
 
+价格表覆盖 GPT-6.1 Sol、GPT-6 Astra/Sol/Luna 和原有 GPT-5.6 模型，按官方 Standard 短上下文文本 token 单价估算；不包含 cache write、长上下文或处理档位附加费用。编辑价格表后采集器会自动重载，后续 usage 和周期视图使用新价格。
+
 每日和每周是本机采集累计，不等同于账户级套餐额度。费用是 API 等价估算，不是 Codex 订阅账单；价格表位于 `config/pricing.json`，来源和更新时间也记录在其中，可按需要更新。缓存命中的 input 按 Cached Input 价格计算，reasoning 已包含在 output usage 中，不会重复计费。历史数据如果没有模型归属会显示 `—`，避免用错误模型价格伪造金额。套餐余量通过本机 Codex CLI 的 `app-server` 调用 `account/rateLimits/read` 获取，HUD 只保存套餐类型、百分比、窗口时间和 credits 状态，不读取或保存认证密钥。未登录、CLI 版本过旧或 Codex 暂时未返回数据时，套餐卡片会显示“未获取”。
